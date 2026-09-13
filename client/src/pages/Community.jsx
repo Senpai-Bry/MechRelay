@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { API_BASE } from "../config";
 
 // ── AI Answer Panel ──────────────────────────────────────────────────────────
 function AIAnswerPanel({ question }) {
@@ -9,7 +10,7 @@ function AIAnswerPanel({ question }) {
     setState("loading");
     setAnswer("");
     try {
-      const response = await fetch("http://localhost:5000/api/ai-assist", {
+      const response = await fetch(`${API_BASE}/ai-assist`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question }),

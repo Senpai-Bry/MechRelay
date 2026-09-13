@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
+import { API_BASE as API } from "../config";
 
-const API = "http://localhost:5000/api";
 
 const TIER_COLORS = {
   platinum: "#C0C0E0",

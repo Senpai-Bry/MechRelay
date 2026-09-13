@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../db/database');
 
-const SECRET = process.env.JWT_SECRET || 'mechrelay-secret';
+const { JWT_SECRET: SECRET } = require('../config');
 
 // REGISTER
 router.post('/register', (req, res) => {

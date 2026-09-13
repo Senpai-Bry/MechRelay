@@ -6,8 +6,7 @@ import HowItWorks from "./pages/HowItWorks";
 import Community from "./pages/Community";
 import Post from "./pages/Post";
 import UserPanel from "./pages/UserPanel";
-
-const API = 'http://localhost:5000/api';
+import { API_BASE as API } from "./config";
 
 const SEED_POSTS = [
   {

@@ -31,8 +31,9 @@ const upload = multer({
 // ── POST /api/upload ──────────────────────────────
 router.post('/', upload.single('photo'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No file received' });
-  // Return a URL the frontend can use to display the image
-  const url = `http://localhost:5000/uploads/${req.file.filename}`;
+  // Build the URL from the actual request so it works on localhost in dev
+  // and on your real domain in production (no hardcoded host).
+  const url = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
   res.json({ url });
 });
 

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Camera } from "lucide-react";
+import { API_BASE } from "../config";
 
 const tags = ["Engine", "Brakes", "Diesel", "Electrical", "Transmission", "Suspension", "Tips & Tricks", "Other"];
 
@@ -29,7 +30,7 @@ export default function Post({ onSubmit, currentUser }) {
       const formData = new FormData();
       formData.append('photo', photoFile);
       try {
-        const res = await fetch('http://localhost:5000/api/upload', {
+        const res = await fetch(`${API_BASE}/upload`, {
           method: 'POST',
           body: formData,
         });
@@ -43,7 +44,7 @@ export default function Post({ onSubmit, currentUser }) {
 
     // Submit the post with the photo URL
     try {
-      const res = await fetch('http://localhost:5000/api/posts', {
+      const res = await fetch(`${API_BASE}/posts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
