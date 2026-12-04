@@ -19,5 +19,8 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.1.1"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.6.2": true
   }
 }
