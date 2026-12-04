@@ -46,7 +46,10 @@ export default function Post({ onSubmit, currentUser }) {
     try {
       const res = await fetch(`${API_BASE}/posts`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(currentUser?.token && { 'Authorization': `Bearer ${currentUser.token}` }),
+        },
         body: JSON.stringify({
           user: currentUser?.username || 'Anonymous',
           question: postText.trim(),

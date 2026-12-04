@@ -49,10 +49,11 @@ router.get('/:id', (req, res) => {
 });
 
 // POST new post
-router.post('/', (req, res) => {
+router.post('/', verifyToken, (req, res) => {
   try {
-    const { user, question, tag } = req.body;
-    if (!user || !question) return res.status(400).json({ error: 'User and question are required' });
+    const { question, tag } = req.body;
+    const user = req.user.username;
+    if (!question) return res.status(400).json({ error: 'Question is required' });
     const time = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const result = db.prepare(
       'INSERT INTO posts (user, question, tag, time) VALUES (?, ?, ?, ?)'
@@ -65,10 +66,11 @@ router.post('/', (req, res) => {
 });
 
 // POST reply to a post
-router.post('/:id/replies', (req, res) => {
+router.post('/:id/replies', verifyToken, (req, res) => {
   try {
-    const { user, text } = req.body;
-    if (!user || !text) return res.status(400).json({ error: 'User and text are required' });
+    const { text } = req.body;
+    const user = req.user.username;
+    if (!text) return res.status(400).json({ error: 'Text is required' });
     const time = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const result = db.prepare(
       'INSERT INTO replies (post_id, user, text, time) VALUES (?, ?, ?, ?)'

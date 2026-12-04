@@ -139,7 +139,9 @@ export default function App() {
   const fetchJobLogs = async (username) => {
     setJobLogsLoading(true);
     try {
-      const res  = await fetch(`${API}/joblog/${username}`);
+      const res  = await fetch(`${API}/joblog/${username}`, {
+        headers: { 'Authorization': `Bearer ${currentUser.token}` },
+      });
       const data = await res.json();
       setJobLogs(data);
     } catch {
@@ -260,7 +262,7 @@ export default function App() {
     try {
       const res  = await fetch(`${API}/posts`, {
         method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentUser.token}` },
         body:    JSON.stringify({
           user:     currentUser ? currentUser.username : newPost.user,
           question: newPost.question,
@@ -289,7 +291,7 @@ export default function App() {
     try {
       const res  = await fetch(`${API}/posts/${postId}/replies`, {
         method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentUser.token}` },
         body:    JSON.stringify({ user: reply.user, text: reply.text }),
       });
       const saved = await res.json();
@@ -431,7 +433,7 @@ export default function App() {
     try {
       const res  = await fetch(`${API}/joblog`, {
         method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentUser.token}` },
         body:    JSON.stringify({ ...jobForm, user: currentUser.username }),
       });
       const saved = await res.json();
@@ -447,7 +449,10 @@ export default function App() {
   // ── Job log: Delete entry ─────────────────────────
   const handleJobDelete = async (id) => {
     try {
-      await fetch(`${API}/joblog/${id}`, { method: 'DELETE' });
+      await fetch(`${API}/joblog/${id}`, {
+        method:  'DELETE',
+        headers: { 'Authorization': `Bearer ${currentUser.token}` },
+      });
       setJobLogs(prev => prev.filter(j => j.id !== id));
     } catch {
       alert('Failed to delete entry.');
@@ -478,7 +483,7 @@ export default function App() {
     try {
       const res  = await fetch(`${API}/posts`, {
         method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentUser.token}` },
         body:    JSON.stringify({ user: currentUser ? currentUser.username : 'You', question: questionText, tag: 'Other' }),
       });
       const saved = await res.json();
@@ -689,7 +694,7 @@ export default function App() {
           />
         )}
 
-        {activePage === 'post' && <Post onSubmit={handleNewPost} />}
+        {activePage === 'post' && <Post onSubmit={handleNewPost} currentUser={currentUser} />}
 
         {/* ── LOGIN / SIGNUP ── */}
         {activePage === 'login' && (
